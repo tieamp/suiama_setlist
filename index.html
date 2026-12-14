@@ -588,8 +588,7 @@ MC 1:30
       <button class="btn secondary" id="printBtn" style="display:none;">🖨 印刷／PDF保存</button>
       <button class="btn secondary" id="downloadPrintBtn" style="display:none;">⬇ 印刷用HTMLを保存</button>
       <button class="btn" id="textGenBtn">テキスト出力</button>
-      <button class="btn secondary" id="kanpeBtn">📋 カンペ出力</button>
-      <button class="btn secondary" id="kanpePdfBtn" title="印刷ドライバーを通さず、余白なしの黒一色PDFを直接保存します">📥 カンペPDF保存（黒一色）</button>
+      <button class="btn secondary" id="kanpePdfBtn" title="印刷ドライバーを通さず、余白なしの黒一色PDFを直接保存します">📥 カンペPDF保存</button>
     </div>
     <div class="actions" style="margin-top:6px;">
       <button class="btn secondary" id="saveDraftBtn">💾 一時保存</button>
@@ -2546,7 +2545,7 @@ setupImageUpload('dbMicFile','dbMicPreview','_DB_MIC_IMG','MIC_IMG');
   });
 })();
 
-document.getElementById('kanpeBtn').addEventListener('click', ()=>{
+(document.getElementById('kanpeBtn')||document.createElement('i')).addEventListener('click', ()=>{
   const win = window.open('', '_blank');
   if(!win){ alert('ポップアップがブロックされています。許可してから再度お試しください。'); return; }
   win.document.open();
