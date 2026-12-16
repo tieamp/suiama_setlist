@@ -1185,6 +1185,8 @@ function renderSetlist(){
       // MCは手動で時間を入力できるinputを表示
       const mcTimeHtml = item.type==='mc' ? `
         <input type="text" class="mc-time-input" data-i="${i}" value="${toMMSS(item.time)}" title="時間を手入力(例:2:30)">` : '';
+      const mcRemarkHtml = item.type==='mc' ? `
+        <input type="text" class="remark-input" data-i="${i}" placeholder="備考（カンペにも出力）" value="${(item.remark||'').replace(/"/g,'&quot;')}" style="flex:1 1 160px;min-width:100px;">` : '';
       // カバー曲/イレギュラー曲は曲名・時間を手入力できるinputを表示
       const customTitleHtml = (item.type==='song' && item.custom) ? `
         <input type="text" class="custom-title-input" data-i="${i}" value="${(item.t||'').replace(/"/g,'&quot;')}" placeholder="曲名を入力">` : '';
@@ -1200,6 +1202,7 @@ function renderSetlist(){
         ${kikkakeHtml}
         ${remarkHtml}
         ${mcTimeHtml}
+        ${mcRemarkHtml}
         ${customTimeHtml}
         ${lockBtnHtml}
         <div class="time">${(item.type==='song' && !item.custom)?toMMSS(item.time):''}</div>
@@ -1690,7 +1693,7 @@ document.getElementById('genBtn').addEventListener('click', ()=>{
           <td>${toMMSS(item.time)}</td>
           <td></td>
           <td></td>
-          <td></td>
+          <td class="remark">${escapeHtml(item.remark||'')}</td>
         </tr>`;
     } else {
       rows += `
@@ -2446,7 +2449,7 @@ setupImageUpload('dbMicFile','dbMicPreview','_DB_MIC_IMG','MIC_IMG');
         if(base.endsWith('【ショート】')){ ver=(ver?ver+' / ':'')+'ショート'; base=base.slice(0,-6); }
         out.push({kind:'song', ver, title: base + (item.kikkake ? '（'+item.kikkake+'）' : ''), note: item.remark || ''});
       } else if(item.type==='mc'){
-        out.push({kind:'mc', ver:'', title: 'MC' + (item.remark ? '（'+item.remark+'）' : ''), note:''});
+        out.push({kind:'mc', ver:'', title: 'MC', note: item.remark || ''});
       }
     });
     if(useExitMC) out.push({kind:'mc', ver:'', title:'退場MC', note:''});
@@ -2564,8 +2567,8 @@ setupImageUpload('dbMicFile','dbMicPreview','_DB_MIC_IMG','MIC_IMG');
       const note = item.remark ? `<span class="kanpe-note">　${escapeHtml(item.remark)}</span>` : '';
       rows += `<div class="kanpe-row kanpe-song">${verHtml}${escapeHtml(base)}${escapeHtml(kik)}${note}</div>`;
     } else if(item.type==='mc'){
-      const memo = item.remark ? `（${item.remark}）` : '';
-      rows += `<div class="kanpe-row kanpe-mc">MC${escapeHtml(memo)}</div>`;
+      const mnote = item.remark ? `<span class="kanpe-note">　${escapeHtml(item.remark)}</span>` : '';
+      rows += `<div class="kanpe-row kanpe-mc">MC${mnote}</div>`;
     }
   });
   if(useExitMC) rows += `<div class="kanpe-row kanpe-mc">退場MC</div>`;
